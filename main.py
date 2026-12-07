@@ -8,7 +8,6 @@ from fillbd import generate
 LED_GREEN = "background-color: #50fa7b; border: 2px solid #50fa7b; border-radius: 15px;"
 LED_GREY = "background-color: #44475a; border: 2px solid #ff79c6; border-radius: 15px;"
 
-
 class MyWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -62,14 +61,18 @@ class MyWindow(QMainWindow):
         dist = self.read_sensor()
         self.last_m_id = self.db.save_measurement(dist, int(self.tank_here))
 
-        if not self.tank_here:
+        if self.pumping:
+            self.work_time += 1
+
+        if not self.is_auto():
+            pass
+        elif not self.tank_here:
             if self.pumping:
                 self.pump_off()
                 self.db.log("емкость убрали во время налива")
             self.blocked = False
         elif self.pumping:
-            self.work_time += 1
-            if self.is_auto() and self.work_time >= self.ui.spinTime.value():
+            if self.work_time >= self.ui.spinTime.value():
                 self.pump_off()
                 self.blocked = True
                 self.ui.statusbar.showMessage("Готово, уберите емкость")
@@ -94,9 +97,7 @@ class MyWindow(QMainWindow):
         self.refresh()
 
     def start_clicked(self):
-        if not self.tank_here:
-            self.ui.statusbar.showMessage("Емкости нет, налив запрещен")
-        elif not self.pumping:
+        if not self.pumping:
             self.pump_on()
 
     def stop_clicked(self):
