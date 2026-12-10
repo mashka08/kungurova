@@ -1,5 +1,5 @@
 import sys
-import random
+from serial_comm import ArduinoConnector
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication, QMainWindow
 from ui_main import Ui_MainWindow
@@ -21,6 +21,8 @@ class MyWindow(QMainWindow):
         seconds, self.limit = self.db.load_settings()
         self.ui.spinTime.setValue(seconds)
 
+        self.arduino = ArduinoConnector(port='COM5')
+        self.tank_here = False
         self.tank_here = False
         self.pumping = False
         self.blocked = False
@@ -51,11 +53,13 @@ class MyWindow(QMainWindow):
         self.ui.statusbar.showMessage("Режим: " + ("автоматический" if self.is_auto() else "ручной"))
 
     def read_sensor(self):
-        if random.random() < 0.15:
-            self.tank_here = not self.tank_here
-        if self.tank_here:
-            return random.randint(2, self.limit - 1)
-        return random.randint(self.limit + 5, 40)
+        dist = self.arduino.read_distance()
+        print("d" + str(dist))
+
+        if dist is not None:
+            self.tank_here = dist < self.limit
+            return dist
+        return self.limit + 5
 
     def sensor_tick(self):
         dist = self.read_sensor()
@@ -69,6 +73,7 @@ class MyWindow(QMainWindow):
         elif not self.tank_here:
             if self.pumping:
                 self.pump_off()
+                self.ui.statusbar.showMessage("Ожидает налив")
                 self.db.log("емкость убрали во время налива")
             self.blocked = False
         elif self.pumping:
@@ -87,13 +92,16 @@ class MyWindow(QMainWindow):
         self.pump_m_id = self.last_m_id
         self.db.log("насос включен")
         self.ui.statusbar.showMessage("Наливаем...")
+        self.arduino.send_command("PUMP_ON")
         self.refresh()
 
     def pump_off(self):
         self.pumping = False
+        self.ui.statusbar.showMessage("Налито")
         mode = "авто" if self.is_auto() else "ручной"
         self.db.save_dispense(self.pump_m_id, mode, self.work_time)
         self.db.log(f"насос выключен через {self.work_time} сек")
+        self.arduino.send_command("PUMP_OFF")
         self.refresh()
 
     def start_clicked(self):
