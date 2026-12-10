@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'kungurova.ui'
+## Form generated from reading UI file 'design.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.12.1
 ##
@@ -99,10 +99,10 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_3.addWidget(self.rbAuto)
 
-        self.rbManual = QRadioButton(self.groupMode)
-        self.rbManual.setObjectName(u"rbManual")
+        self.radioButton = QRadioButton(self.groupMode)
+        self.radioButton.setObjectName(u"radioButton")
 
-        self.verticalLayout_3.addWidget(self.rbManual)
+        self.verticalLayout_3.addWidget(self.radioButton)
 
         self.verticalSpacer_2 = QSpacerItem(20, 80, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
@@ -152,7 +152,6 @@ class Ui_MainWindow(object):
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
         self.menubar.setObjectName(u"menubar")
-        self.menubar.setGeometry(QRect(0, 0, 850, 22))
         MainWindow.setMenuBar(self.menubar)
         self.statusbar = QStatusBar(MainWindow)
         self.statusbar.setObjectName(u"statusbar")
@@ -171,9 +170,9 @@ class Ui_MainWindow(object):
         self.lblPumpLed.setText("")
         self.groupMode.setTitle(QCoreApplication.translate("MainWindow", u"\u0420\u0435\u0436\u0438\u043c \u0440\u0430\u0431\u043e\u0442\u044b", None))
         self.rbAuto.setText(QCoreApplication.translate("MainWindow", u"\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439", None))
-        self.rbManual.setText(QCoreApplication.translate("MainWindow", u"\u0420\u0443\u0447\u043d\u043e\u0439", None))
+        self.radioButton.setText(QCoreApplication.translate("MainWindow", u"\u0420\u0443\u0447\u043d\u043e\u0439", None))
         self.lblTime.setText(QCoreApplication.translate("MainWindow", u"\u0412\u0440\u0435\u043c\u044f (\u0441\u0435\u043a):", None))
-        self.btnStart.setText(QCoreApplication.translate("MainWindow", u"\u041d\u0430\u0447\u0430\u0442\u044c \u0441\u0431\u043e\u0440", None))
-        self.btnStop.setText(QCoreApplication.translate("MainWindow", u"\u0417\u0430\u043a\u043e\u043d\u0447\u0438\u0442\u044c \u0441\u0431\u043e\u0440", None))
+        self.btnStart.setText(QCoreApplication.translate("MainWindow", u"\u041d\u0430\u0447\u0430\u0442\u044c \u043d\u0430\u043b\u0438\u0432", None))
+        self.btnStop.setText(QCoreApplication.translate("MainWindow", u"\u0417\u0430\u043a\u043e\u043d\u0447\u0438\u0442\u044c \u043d\u0430\u043b\u0438\u0432", None))
     # retranslateUi
 
